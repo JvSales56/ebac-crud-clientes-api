@@ -127,20 +127,6 @@ Este projeto foi desenvolvido com o objetivo de praticar conceitos fundamentais 
 
 Além disso, serviu como exercício para consolidar conhecimentos sobre operações CRUD, manipulação do DOM e organização de código.
 
----
-
-## 📈 Possíveis melhorias
-
-- 🔍 Busca de clientes
-- 📄 Paginação
-- 📝 Máscara para CPF
-- ✔️ Validação completa dos campos
-- 📱 Layout totalmente responsivo
-- 🔔 Notificações (Toast)
-- 🎨 Melhorias visuais
-- 🔒 Confirmação antes de excluir um cliente
-- 📌 Modal para edição dos dados
-- 🔑 Integração com autenticação
 
 ---
 
