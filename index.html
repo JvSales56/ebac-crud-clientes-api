@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/style.css" />
+    <script src="scripts/script.js" defer ></script>
+    <title>Cadastro de Cliente</title>
+</head>
+<body>
+    <main>
+        <section class="cadastro">
+            <h1>Cadastro de Cliente</h1>
+            <p>Informe os dados do cliente para realizar o cadastro.</p>
+            <form id="cliente-form">
+                <label for="nome">Nome</label>
+                <input id="nome" name="nome" type="text" placeholder="Nome do Cliente" required>
+                <label for="cpf">CPF</label>
+                <input id="cpf" name="cpf" type="text" maxlength="11" minlength="11" inputmode="numeric" pattern="[0-9]{11}" placeholder="00000000000" required>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" inputmode="email" placeholder="cliente@gmail.com" required>
+                <button id="btnCadastrar" type="submit">Cadastrar</button>
+            </form>
+            <p id="mensagem"></p>
+        </section>
+        <section class="lista">
+            <h2>Clientes cadastrados</h2>
+            <ul id="listaClientes">
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
