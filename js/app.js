@@ -1,31 +1,51 @@
-// funções auxiliares
-const obterElemento = (id) => document.getElementById(id);
+import { Cliente } from "./classes.js";
+
+import {
+  obterElemento,
+  criarElemento,
+  focarElemento,
+  limparFormulario,
+  exibirMensagem,
+  limparMensagem,
+  API_URL,
+} from "./utils.js";
 
 const listaClientes = obterElemento("listaClientes");
 const formulario = obterElemento("cliente-form");
 
-const API_URL =
-  "https://crudcrud.com/api/f6d25acf747d4fa6810cbb51cace0b1f/clientes";
-
 let clienteEmEdicao = null;
 
 function renderizarCliente(cliente) {
-  const item = document.createElement("li");
+  const item = criarElemento("li");
 
   item.id = cliente._id;
 
-  item.innerHTML = `
-    <div class="dados-cliente">
-        <strong>${cliente.nome}</strong><br>
-        CPF: ${cliente.cpf}<br>
-        Email: ${cliente.email}
-    </div>
+  const dadosCliente = criarElemento("div");
+  dadosCliente.classList.add("dados-cliente");
 
-    <div class="acoes">
-        <button onclick="editarCliente('${cliente._id}')">Atualizar</button>
-        <button onclick="removerCliente('${cliente._id}')">Excluir</button>
-    </div>
-`;
+  dadosCliente.innerHTML = `
+    <strong>${cliente.nome}</strong>
+    <p>CPF: ${cliente.cpf}</p>
+    <p>Email: ${cliente.email}</p>
+  `;
+
+  const acoes = criarElemento("div");
+  acoes.classList.add("acoes");
+
+  const btnEditar = criarElemento("button");
+  btnEditar.textContent = "Atualizar";
+  btnEditar.addEventListener("click", () => {
+    editarCliente(cliente._id);
+  });
+
+  const btnExcluir = criarElemento("button");
+  btnExcluir.textContent = "Excluir";
+  btnExcluir.addEventListener("click", () => {
+    removerCliente(cliente._id);
+  });
+
+  acoes.append(btnEditar, btnExcluir);
+  item.append(dadosCliente, acoes);
   listaClientes.appendChild(item);
 }
 
@@ -52,13 +72,13 @@ function carregarClientes() {
 formulario.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  obterElemento("mensagem").textContent = "";
+  limparMensagem();
 
-  const cliente = {
-    nome: obterElemento("nome").value,
-    cpf: obterElemento("cpf").value,
-    email: obterElemento("email").value,
-  };
+  const cliente = new Cliente(
+    obterElemento("nome").value,
+    obterElemento("cpf").value,
+    obterElemento("email").value,
+  );
 
   if (clienteEmEdicao) {
     atualizarCliente(clienteEmEdicao, cliente);
@@ -84,17 +104,13 @@ function cadastrarCliente(cliente) {
     })
     .then((cliente) => {
       renderizarCliente(cliente);
-
-      formulario.reset();
-
-      obterElemento("nome").focus();
-
-      obterElemento("mensagem").textContent = "Cliente cadastrado com sucesso!";
+      limparFormulario(formulario);
+      focarElemento("nome");
+      exibirMensagem("Cliente cadastrado com sucesso!");
     })
     .catch((erro) => {
       console.error(erro);
-
-      obterElemento("mensagem").textContent = "Erro ao cadastrar cliente.";
+      exibirMensagem("Erro ao cadastrar cliente.");
     });
 }
 
@@ -108,13 +124,16 @@ function removerCliente(id) {
         throw new Error("Erro ao excluir.");
       }
 
-      obterElemento(id).remove();
-      obterElemento("mensagem").textContent = "Cliente removido com sucesso!";
+      const item = obterElemento(id);
+      if (item){
+        item.remove();
+      }
+
+      exibirMensagem("Cliente removido com sucesso!");
     })
     .catch((erro) => {
       console.error(erro);
-
-      obterElemento("mensagem").textContent = "Erro ao remover cliente.";
+      exibirMensagem("Erro ao remover cliente.");
     });
 }
 
@@ -136,19 +155,17 @@ function editarCliente(id) {
       obterElemento("email").value = cliente.email;
 
       obterElemento("btnCadastrar").textContent = "Salvar Alterações";
-
-      obterElemento("nome").focus();
+      focarElemento("nome");
     })
     .catch((erro) => {
       console.error("Erro ao buscar cliente:", erro);
-      obterElemento("mensagem").textContent =
-        "Erro ao carregar os dados do cliente.";
+      exibirMensagem("Erro ao carregar os dados do cliente.");
     });
 }
 
 //PUT
 function atualizarCliente(id, cliente) {
-  obterElemento("mensagem").textContent = "";
+  limparMensagem();
 
   fetch(`${API_URL}/${id}`, {
     method: "PUT",
@@ -163,19 +180,15 @@ function atualizarCliente(id, cliente) {
       }
 
       clienteEmEdicao = null;
-
-      formulario.reset();
-
+      limparFormulario(formulario);
       obterElemento("btnCadastrar").textContent = "Cadastrar";
-
-      obterElemento("mensagem").textContent = "Cliente atualizado com sucesso!";
-
+      focarElemento("nome");
+      exibirMensagem("Cliente atualizado com sucesso!");
       carregarClientes();
     })
     .catch((erro) => {
       console.error(erro);
-
-      obterElemento("mensagem").textContent = "Erro ao atualizar cliente.";
+      exibirMensagem("Erro ao atualizar cliente.");
     });
 }
 
