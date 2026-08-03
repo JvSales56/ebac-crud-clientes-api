@@ -15,6 +15,11 @@ const formulario = obterElemento("cliente-form");
 
 let clienteEmEdicao = null;
 
+function atualizarContador(listaDeClientes){
+  const total = listaDeClientes.reduce((acumulador) => acumulador + 1, 0);
+  obterElemento("totalClientes").textContent = total;
+}
+
 function renderizarCliente(cliente) {
   const item = criarElemento("li");
 
@@ -62,6 +67,7 @@ function carregarClientes() {
     })
     .then((listaDeClientes) => {
       listaDeClientes.forEach(renderizarCliente);
+      atualizarContador(listaDeClientes);
     })
     .catch((erro) => {
       console.error("Erro ao carregar clientes: ", erro);
